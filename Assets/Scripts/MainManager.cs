@@ -93,7 +93,16 @@ public class MainManager : MonoBehaviour
     void AddPoint(int point)
     {
         m_Points += point;
-        ScoreText.text = $"Score : {m_Points}";
+
+        // Save the new high score if it was beaten
+        if (m_Points > PlayerPrefs.GetInt("BestScore", 0))
+        {
+            PlayerPrefs.SetInt("BestScore", m_Points);
+            PlayerPrefs.SetString("BestPlayer", PlayerData.PlayerName);
+            PlayerPrefs.Save();
+        }
+
+    UpdateScore();
     }
 
     public void GameOver()
@@ -104,7 +113,11 @@ public class MainManager : MonoBehaviour
 
     void UpdateScore()
     {
+        int bestScore = PlayerPrefs.GetInt("BestScore", 0);
+        string bestPlayer = PlayerPrefs.GetString("BestPlayer", "None");
+
         ScoreText.text = PlayerData.PlayerName
-        + " | Score: " + m_Points;
+        + " | Score: " + m_Points
+        + "\nBest: " + bestPlayer + " - " + bestScore;
     }
 }
