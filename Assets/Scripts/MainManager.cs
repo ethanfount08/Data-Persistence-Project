@@ -61,6 +61,13 @@ public class MainManager : MonoBehaviour
 
     private void Update()
     {
+    
+    // Wait until the player enters their name
+        if (!PlayerData.Started)
+            return;
+
+         UpdateScore();
+
         if (!m_Started)
         {
             if (m_LaunchAction.WasPressedThisFrame()) // MIGRATED: was Input.GetKeyDown(KeyCode.Space)
@@ -93,5 +100,11 @@ public class MainManager : MonoBehaviour
     {
         m_GameOver = true;
         GameOverText.SetActive(true);
+    }
+
+    void UpdateScore()
+    {
+        ScoreText.text = PlayerData.PlayerName
+        + " | Score: " + m_Points;
     }
 }
